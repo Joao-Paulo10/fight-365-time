@@ -950,6 +950,15 @@ body{display:block!important}
 .timer-card{border-color:transparent!important;box-shadow:none!important}
 .timer-card.resting{border-color:transparent!important}
 
+
+/* REMOVER A BORDA DO CARTAO, NAO APENAS DEIXA-LA TRANSPARENTE */
+.timer-card,
+.timer-card.resting,
+.app:fullscreen .timer-card,
+.app:-webkit-full-screen .timer-card{
+ border:0!important;outline:0!important;box-shadow:none!important;
+}
+
 </style>
 </head>
 <body>
