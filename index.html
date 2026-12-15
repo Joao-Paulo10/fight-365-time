@@ -278,6 +278,120 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 .app:fullscreen .controls .icon-control,.app:-webkit-full-screen .controls .icon-control,
 .app:fullscreen .controls-panel .fullscreen-btn,.app:-webkit-full-screen .controls-panel .fullscreen-btn{width:32px;height:30px;min-height:30px;font-size:15px}
 
+
+/* LAYOUT RESPONSIVO REAL: TV, MONITOR, TABLET E CELULAR */
+.app:fullscreen,.app:-webkit-full-screen{
+ box-sizing:border-box!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-height:0!important;max-width:none!important;margin:0!important;
+ padding:clamp(5px,1.2vh,16px) clamp(6px,1.4vw,22px)!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ align-items:stretch!important;gap:clamp(4px,0.8vh,10px)!important;
+ overflow:auto!important;background:#050505!important;
+}
+.app:fullscreen .timer-card,.app:-webkit-full-screen .timer-card{
+ flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:0!important;
+ padding:clamp(5px,1vh,14px) clamp(8px,2vw,28px)!important;
+ border:0!important;border-radius:10px!important;gap:0!important;
+}
+.app:fullscreen .brand,.app:-webkit-full-screen .brand{
+ width:clamp(76px,13vh,170px)!important;max-height:clamp(42px,9vh,105px)!important;
+ margin:0 auto!important;object-fit:contain!important;
+}
+.app:fullscreen .time-label,.app:-webkit-full-screen .time-label{
+ font-size:clamp(8px,1.2vh,14px)!important;letter-spacing:clamp(2px,.55vw,6px)!important;margin:0!important;
+}
+.app:fullscreen .phase,.app:-webkit-full-screen .phase{
+ font-size:clamp(9px,1.45vh,17px)!important;letter-spacing:1.5px!important;margin:2px 0!important;
+}
+.app:fullscreen .clock,.app:-webkit-full-screen .clock{
+ font-size:clamp(48px,min(10vw,12vh),clamp(70px,15vh,160px))!important;
+ line-height:.92!important;letter-spacing:-.055em!important;margin:2px 0!important;
+}
+.app:fullscreen .round-label,.app:-webkit-full-screen .round-label{
+ font-size:clamp(10px,1.8vh,20px)!important;margin:0!important;
+}
+.app:fullscreen .progress,.app:-webkit-full-screen .progress{
+ height:clamp(3px,.65vh,7px)!important;margin:clamp(4px,.8vh,9px) 0!important;max-width:100%!important;
+}
+.app:fullscreen .stats,.app:-webkit-full-screen .stats{
+ width:min(100%,680px)!important;gap:6px!important;margin:0 auto!important;
+}
+.app:fullscreen .stat,.app:-webkit-full-screen .stat{
+ padding:clamp(3px,.65vh,8px) 8px!important;gap:5px!important;min-width:0!important;
+}
+.app:fullscreen .stat span,.app:-webkit-full-screen .stat span{font-size:clamp(7px,1vh,10px)!important}
+.app:fullscreen .stat strong,.app:-webkit-full-screen .stat strong{font-size:clamp(11px,1.8vh,20px)!important}
+.app:fullscreen .controls-panel,.app:-webkit-full-screen .controls-panel{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;margin:clamp(3px,.7vh,8px) auto 0!important;padding:0!important;
+}
+.app:fullscreen .controls,.app:-webkit-full-screen .controls{width:auto!important;gap:5px!important;margin:0!important}
+.app:fullscreen .controls .icon-control,.app:-webkit-full-screen .controls .icon-control,
+.app:fullscreen .controls-panel .fullscreen-btn,.app:-webkit-full-screen .controls-panel .fullscreen-btn{
+ width:clamp(30px,4vh,42px)!important;height:clamp(28px,4vh,40px)!important;
+ min-height:clamp(28px,4vh,40px)!important;padding:0!important;font-size:clamp(13px,2vh,19px)!important;
+}
+.app:fullscreen .controls-panel .bottom-row,.app:-webkit-full-screen .controls-panel .bottom-row{
+ width:auto!important;margin:0!important;padding:0!important;gap:5px!important;
+}
+.app:fullscreen .controls-panel .sound-toggle,.app:-webkit-full-screen .controls-panel .sound-toggle{
+ width:clamp(30px,4vh,40px)!important;height:clamp(28px,4vh,40px)!important;margin:0!important;
+}
+.app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+ width:min(100%,1500px)!important;min-height:0!important;max-height:none!important;
+ margin:0 auto!important;overflow:hidden!important;border-radius:clamp(8px,1.2vh,16px)!important;
+}
+.app:fullscreen .scoreboard-head,.app:-webkit-full-screen .scoreboard-head{
+ flex:0 0 auto!important;padding:clamp(3px,.7vh,9px)!important;font-size:clamp(9px,1.3vh,15px)!important;
+}
+.app:fullscreen .scoreboard-grid,.app:-webkit-full-screen .scoreboard-grid{
+ flex:1 1 auto!important;min-height:0!important;grid-template-columns:1fr 1fr!important;
+}
+.app:fullscreen .score-side,.app:-webkit-full-screen .score-side{
+ min-height:0!important;padding:clamp(3px,.8vh,12px)!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+}
+.app:fullscreen .score-team,.app:-webkit-full-screen .score-team{font-size:clamp(7px,1vh,11px)!important;margin:1px!important}
+.app:fullscreen .score-athlete,.app:-webkit-full-screen .score-athlete{
+ width:min(95%,300px)!important;padding:clamp(2px,.5vh,7px)!important;
+ margin:2px auto!important;font-size:clamp(9px,1.3vh,15px)!important;
+}
+.app:fullscreen .score-caption,.app:-webkit-full-screen .score-caption{font-size:clamp(7px,.9vh,10px)!important}
+.app:fullscreen .score-number,.app:-webkit-full-screen .score-number{
+ font-size:clamp(30px,min(7vw,8vh),100px)!important;margin:1px 0!important;line-height:.95!important;
+}
+.app:fullscreen .score-actions,.app:-webkit-full-screen .score-actions{gap:clamp(3px,.5vw,7px)!important;margin:clamp(2px,.6vh,8px) 0!important}
+.app:fullscreen .score-actions button,.app:-webkit-full-screen .score-actions button{
+ min-width:clamp(30px,4vw,52px)!important;padding:clamp(3px,.6vh,8px)!important;
+ font-size:clamp(9px,1.2vh,14px)!important;min-height:0!important;
+}
+.app:fullscreen .score-small,.app:-webkit-full-screen .score-small{gap:4px!important;margin:clamp(2px,.6vh,8px) 0 0!important}
+.app:fullscreen .score-small>div,.app:-webkit-full-screen .score-small>div{padding:clamp(2px,.6vh,8px)!important;min-width:0!important}
+.app:fullscreen .score-small span,.app:-webkit-full-screen .score-small span{font-size:clamp(6px,.8vh,9px)!important;margin-bottom:2px!important}
+.app:fullscreen .score-small strong,.app:-webkit-full-screen .score-small strong{font-size:clamp(11px,1.8vh,20px)!important;margin:1px!important}
+.app:fullscreen .score-small button,.app:-webkit-full-screen .score-small button{
+ min-width:clamp(24px,3vw,38px)!important;padding:2px 6px!important;min-height:0!important;font-size:clamp(9px,1.2vh,13px)!important;
+}
+.app:fullscreen .scoreboard-footer,.app:-webkit-full-screen .scoreboard-footer{flex:0 0 auto!important;padding:clamp(2px,.5vh,6px)!important}
+.app:fullscreen .scoreboard-reset,.app:-webkit-full-screen .scoreboard-reset{
+ padding:clamp(3px,.6vh,8px) 12px!important;font-size:clamp(7px,.9vh,10px)!important;min-height:0!important;
+}
+/* Telas altas em pé: manter o placar legível e permitir rolagem vertical se necessário. */
+@media (orientation:portrait){
+ .app:fullscreen .timer-card,.app:-webkit-full-screen .timer-card{padding:1vh 2vw!important}
+ .app:fullscreen .clock,.app:-webkit-full-screen .clock{font-size:clamp(48px,10vw,11vh)!important}
+ .app:fullscreen .scoreboard-grid,.app:-webkit-full-screen .scoreboard-grid{grid-template-columns:1fr 1fr!important}
+}
+/* Telas baixas de TV/notebook: priorizar área útil vertical. */
+@media (orientation:landscape) and (max-height:520px){
+ .app:fullscreen,.app:-webkit-full-screen{gap:2px!important;padding:3px 8px!important}
+ .app:fullscreen .brand,.app:-webkit-full-screen .brand{max-height:6vh!important;width:10vh!important}
+ .app:fullscreen .clock,.app:-webkit-full-screen .clock{font-size:9vh!important}
+ .app:fullscreen .score-small,.app:-webkit-full-screen .score-small{margin-top:1px!important}
+}
+
 </style>
 </head>
 <body>
