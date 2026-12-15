@@ -242,6 +242,17 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 .app:fullscreen .scoreboard-footer,.app:-webkit-full-screen .scoreboard-footer{padding:2px!important}
 .app:fullscreen .scoreboard-reset,.app:-webkit-full-screen .scoreboard-reset{padding:3px 9px!important;font-size:8px!important}
 
+
+/* CONTROLES RECOLHIDOS PARA DAR FOCO AO TIMER E PLACAR */
+.controls-toggle{display:block;margin:10px auto 8px;padding:9px 20px;min-height:38px;border:1px solid #555;border-radius:9px;background:#171717;color:#fff;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.controls-toggle:hover{border-color:var(--orange);color:var(--orange)}
+.controls-panel{width:100%;padding:0 0 4px}
+.controls-panel[hidden]{display:none!important}
+.controls-panel .controls{margin-top:6px}
+.controls-panel .bottom-row{margin-top:8px}
+.app:fullscreen .controls-toggle,.app:-webkit-full-screen .controls-toggle{margin:4px auto;padding:5px 16px;min-height:30px;font-size:10px}
+.app:fullscreen .controls-panel,.app:-webkit-full-screen .controls-panel{padding:0}
+
 </style>
 </head>
 <body>
@@ -257,6 +268,8 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  <div class="stat"><span>ROUNDS</span><strong id="roundCount">0 / 5</strong></div>
  <div class="stat"><span>DESCANSO</span><strong id="restDisplay">00:01:00</strong></div>
 </div>
+<button id="controlsToggle" class="controls-toggle" type="button" aria-expanded="false">☷ &nbsp; MOSTRAR CONTROLES</button>
+<div class="controls-panel" id="controlsPanel" hidden>
 <div class="controls">
  <button class="primary" id="startBtn">▶ &nbsp; INICIAR</button>
  <button id="pauseBtn" disabled>Ⅱ &nbsp; PAUSAR</button>
@@ -266,7 +279,8 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 <div class="bottom-row">
  <label class="sound-toggle"><input id="soundEnabled" type="checkbox" checked> Alertas sonoros</label>
  <div class="bottom-actions"><button class="fullscreen-btn" id="settingsBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Tela cheia" title="Tela cheia">⛶</button></div>
-</div>
+</div></div>
+
 </section>
 
 <section class="scoreboard" id="scoreboard" aria-label="Placar da luta">
@@ -424,6 +438,16 @@ $("scoreboard").addEventListener("click",e=>{
 $("resetScoreboard").addEventListener("click",()=>{
  for(const side of ["blue","white"]){scoreState[side]={points:0,advantages:0,penalties:0}}
  renderScoreboard();
+});
+
+
+/* ABRIR/RECOLHER CONTROLES */
+$("controlsToggle").addEventListener("click",()=>{
+ const panel=$("controlsPanel");
+ const opening=panel.hidden;
+ panel.hidden=!opening;
+ $("controlsToggle").setAttribute("aria-expanded",String(opening));
+ $("controlsToggle").innerHTML=opening?"✕ &nbsp; OCULTAR CONTROLES":"☷ &nbsp; MOSTRAR CONTROLES";
 });
 
 renderScoreboard();
