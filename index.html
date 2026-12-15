@@ -196,6 +196,52 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 .app:fullscreen .score-small button,.app:-webkit-full-screen .score-small button{padding:2px 7px}
 .app:fullscreen .scoreboard-footer,.app:-webkit-full-screen .scoreboard-footer{padding:4px}
 
+
+/* AJUSTE FINAL: MODO TELA CHEIA COM PLACAR NA MESMA TELA */
+.app:fullscreen,.app:-webkit-full-screen{
+ height:100vh!important;min-height:100vh!important;width:100vw!important;max-width:none!important;
+ overflow-y:auto!important;overflow-x:hidden!important;padding:5px 12px!important;
+ display:block!important;background:#050505!important;
+}
+.app:fullscreen .timer-card,.app:-webkit-full-screen .timer-card{
+ height:auto!important;min-height:0!important;width:100%!important;padding:4px 12px!important;
+ border-radius:10px!important;gap:0!important;
+}
+.app:fullscreen .brand,.app:-webkit-full-screen .brand{width:115px!important;max-height:65px!important;margin:0 auto!important}
+.app:fullscreen .time-label,.app:-webkit-full-screen .time-label{font-size:10px!important;letter-spacing:4px!important;margin:0!important}
+.app:fullscreen .phase,.app:-webkit-full-screen .phase{font-size:12px!important;margin:1px 0!important}
+.app:fullscreen .clock,.app:-webkit-full-screen .clock{font-size:clamp(54px,9vh,92px)!important;line-height:.92!important;margin:2px 0!important}
+.app:fullscreen .round-label,.app:-webkit-full-screen .round-label{font-size:13px!important}
+.app:fullscreen .progress,.app:-webkit-full-screen .progress{height:5px!important;margin:4px 0!important}
+.app:fullscreen .stats,.app:-webkit-full-screen .stats{margin:2px auto!important;gap:5px!important}
+.app:fullscreen .stat,.app:-webkit-full-screen .stat{padding:3px 8px!important;gap:3px!important}
+.app:fullscreen .stat span,.app:-webkit-full-screen .stat span{font-size:8px!important}
+.app:fullscreen .stat strong,.app:-webkit-full-screen .stat strong{font-size:12px!important}
+.app:fullscreen .controls,.app:-webkit-full-screen .controls{margin:3px auto 0!important;gap:5px!important}
+.app:fullscreen .controls button,.app:-webkit-full-screen .controls button{min-height:30px!important;padding:3px 7px!important;font-size:10px!important}
+.app:fullscreen .bottom-row,.app:-webkit-full-screen .bottom-row{margin:2px auto 0!important;padding:0!important;max-width:700px!important}
+.app:fullscreen .sound-toggle,.app:-webkit-full-screen .sound-toggle{font-size:9px!important}
+.app:fullscreen .fullscreen-btn,.app:-webkit-full-screen .fullscreen-btn{min-height:26px!important;height:26px!important;width:30px!important;font-size:14px!important}
+.app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:min(100%,900px)!important;margin:5px auto 8px!important;
+}
+.app:fullscreen .scoreboard-head,.app:-webkit-full-screen .scoreboard-head{padding:4px!important;font-size:10px!important}
+.app:fullscreen .score-side,.app:-webkit-full-screen .score-side{padding:4px!important}
+.app:fullscreen .score-team,.app:-webkit-full-screen .score-team{font-size:8px!important;margin-bottom:2px!important}
+.app:fullscreen .score-athlete,.app:-webkit-full-screen .score-athlete{padding:3px!important;margin:0 auto 2px!important;font-size:10px!important}
+.app:fullscreen .score-caption,.app:-webkit-full-screen .score-caption{font-size:8px!important}
+.app:fullscreen .score-number,.app:-webkit-full-screen .score-number{font-size:clamp(30px,6vh,54px)!important;margin:1px 0 2px!important}
+.app:fullscreen .score-actions,.app:-webkit-full-screen .score-actions{margin:2px 0!important;gap:3px!important}
+.app:fullscreen .score-actions button,.app:-webkit-full-screen .score-actions button{padding:3px 7px!important;min-width:30px!important;font-size:9px!important}
+.app:fullscreen .score-small,.app:-webkit-full-screen .score-small{margin-top:2px!important;gap:4px!important}
+.app:fullscreen .score-small>div,.app:-webkit-full-screen .score-small>div{padding:3px!important}
+.app:fullscreen .score-small span,.app:-webkit-full-screen .score-small span{font-size:7px!important;margin-bottom:2px!important}
+.app:fullscreen .score-small strong,.app:-webkit-full-screen .score-small strong{font-size:12px!important;margin-bottom:1px!important}
+.app:fullscreen .score-small button,.app:-webkit-full-screen .score-small button{padding:1px 6px!important;font-size:10px!important}
+.app:fullscreen .scoreboard-footer,.app:-webkit-full-screen .scoreboard-footer{padding:2px!important}
+.app:fullscreen .scoreboard-reset,.app:-webkit-full-screen .scoreboard-reset{padding:3px 9px!important;font-size:8px!important}
+
 </style>
 </head>
 <body>
