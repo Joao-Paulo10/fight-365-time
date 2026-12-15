@@ -130,6 +130,34 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 .bottom-actions .fullscreen-btn{width:44px;height:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:21px;line-height:1}
 @media(max-width:620px){.bottom-actions .fullscreen-btn{width:40px;height:38px;min-height:38px;font-size:19px}}
 
+
+/* PLACAR DE COMPETIÇÃO */
+.scoreboard{margin:18px auto 24px;width:100%;border:1px solid #444;border-radius:18px;background:#080808;color:#fff;overflow:hidden;box-shadow:0 10px 28px #0008}
+.scoreboard-head{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;background:#151515;border-bottom:1px solid #333;font-weight:900;letter-spacing:2px;font-size:clamp(13px,1.5vw,18px)}
+.scoreboard-head:before,.scoreboard-head:after{content:"";height:3px;width:42px;background:var(--orange);border-radius:9px}
+.scoreboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#333}
+.score-side{padding:14px;min-width:0;background:#101010;text-align:center}
+.score-side.blue{border-top:5px solid #1769c2}
+.score-side.white{border-top:5px solid #dedede}
+.score-athlete{width:100%;max-width:260px;margin:0 auto 9px;padding:8px 10px;border:1px solid #555;border-radius:8px;background:#181818;color:#fff;text-align:center;font-size:clamp(13px,1.5vw,17px);font-weight:800}
+.score-team{font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:5px}
+.blue .score-team{color:#58a6ff}.white .score-team{color:#f2f2f2}
+.score-number{font-size:clamp(54px,8vw,92px);font-weight:950;line-height:1;font-variant-numeric:tabular-nums;margin:5px 0 12px}
+.score-caption{font-size:10px;color:#aaa;letter-spacing:2px;font-weight:800}
+.score-actions{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:9px 0}
+.score-actions button,.score-small button{border:1px solid #555;border-radius:7px;background:#222;color:#fff;padding:9px 12px;font-weight:900;font-size:13px;min-width:48px}
+.blue .score-actions .score-add{background:#1458a2;border-color:#2678d1}
+.white .score-actions .score-add{background:#e5e5e5;border-color:#fff;color:#111}
+.score-small{display:flex;justify-content:space-around;gap:8px;margin-top:12px}
+.score-small>div{flex:1;min-width:0;background:#1a1a1a;border:1px solid #383838;border-radius:9px;padding:8px 4px}
+.score-small span{display:block;color:#aaa;font-size:9px;letter-spacing:1px;font-weight:800;margin-bottom:7px}
+.score-small strong{display:block;font-size:22px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.score-small button{min-width:32px;padding:4px 10px}
+.scoreboard-footer{display:flex;justify-content:center;padding:10px;background:#111;border-top:1px solid #333}
+.scoreboard-reset{background:transparent;color:#bbb;border:1px solid #555;border-radius:8px;padding:8px 15px;font-weight:800;font-size:11px;letter-spacing:1px}
+.scoreboard button:active{transform:scale(.97)}
+@media(max-width:620px){.scoreboard{margin:12px auto 18px}.score-side{padding:10px 7px}.score-actions{gap:5px}.score-actions button{min-width:40px;padding:9px 8px;font-size:12px}.score-small>div{padding:7px 2px}.score-small span{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -156,6 +184,44 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  <div class="bottom-actions"><button class="fullscreen-btn" id="settingsBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Tela cheia" title="Tela cheia">⛶</button></div>
 </div>
 </section>
+
+<section class="scoreboard" id="scoreboard" aria-label="Placar da luta">
+ <div class="scoreboard-head">PLACAR DA LUTA</div>
+ <div class="scoreboard-grid">
+  <div class="score-side blue" data-side="blue">
+   <div class="score-team">CORNER AZUL</div>
+   <input class="score-athlete" id="blueName" type="text" value="ATLETA AZUL" maxlength="24" aria-label="Nome do atleta azul">
+   <div class="score-caption">PONTOS</div>
+   <div class="score-number" id="bluePoints">0</div>
+   <div class="score-actions">
+    <button class="score-add" data-score="blue" data-points="2">+2</button>
+    <button class="score-add" data-score="blue" data-points="3">+3</button>
+    <button class="score-add" data-score="blue" data-points="4">+4</button>
+   </div>
+   <div class="score-small">
+    <div><span>VANTAGENS</span><strong id="blueAdvantages">0</strong><button data-counter="blueAdvantages" data-delta="-1">−</button> <button data-counter="blueAdvantages" data-delta="1">+</button></div>
+    <div><span>PUNIÇÕES</span><strong id="bluePenalties">0</strong><button data-counter="bluePenalties" data-delta="-1">−</button> <button data-counter="bluePenalties" data-delta="1">+</button></div>
+   </div>
+  </div>
+  <div class="score-side white" data-side="white">
+   <div class="score-team">CORNER BRANCO</div>
+   <input class="score-athlete" id="whiteName" type="text" value="ATLETA BRANCO" maxlength="24" aria-label="Nome do atleta branco">
+   <div class="score-caption">PONTOS</div>
+   <div class="score-number" id="whitePoints">0</div>
+   <div class="score-actions">
+    <button class="score-add" data-score="white" data-points="2">+2</button>
+    <button class="score-add" data-score="white" data-points="3">+3</button>
+    <button class="score-add" data-score="white" data-points="4">+4</button>
+   </div>
+   <div class="score-small">
+    <div><span>VANTAGENS</span><strong id="whiteAdvantages">0</strong><button data-counter="whiteAdvantages" data-delta="-1">−</button> <button data-counter="whiteAdvantages" data-delta="1">+</button></div>
+    <div><span>PUNIÇÕES</span><strong id="whitePenalties">0</strong><button data-counter="whitePenalties" data-delta="-1">−</button> <button data-counter="whitePenalties" data-delta="1">+</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="scoreboard-footer"><button class="scoreboard-reset" id="resetScoreboard">ZERAR PLACAR</button></div>
+</section>
+
 <aside class="settings" id="settingsPanel" aria-hidden="true">
  <div class="settings-inner">
   <div class="settings-heading">
@@ -255,6 +321,28 @@ $('testHorn').onclick=()=>{audioReady();horn()};
 $('testBeep').onclick=()=>{audioReady();beep()};
 $('fullscreenBtn').onclick=async()=>{try{if(document.fullscreenElement){if(document.exitFullscreen)await document.exitFullscreen();return;}const el=$('app');if(el.requestFullscreen){await el.requestFullscreen();}else if(el.webkitRequestFullscreen){el.webkitRequestFullscreen();}else{$('message').textContent='No iPhone, use Compartilhar > Adicionar à Tela de Início para abrir em tela própria.';}}catch(e){$('message').textContent='Para tela própria no iPhone, use Compartilhar > Adicionar à Tela de Início.'}};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'){e.preventDefault();running?stop():$('startBtn').click()}});
+
+/* CONTROLES DO PLACAR */
+const scoreState={blue:{points:0,advantages:0,penalties:0},white:{points:0,advantages:0,penalties:0}};
+function renderScoreboard(){
+ for(const side of ["blue","white"]){
+  $(side+"Points").textContent=scoreState[side].points;
+  $(side+"Advantages").textContent=scoreState[side].advantages;
+  $(side+"Penalties").textContent=scoreState[side].penalties;
+ }
+}
+$("scoreboard").addEventListener("click",e=>{
+ const add=e.target.closest("[data-score]");
+ if(add){const side=add.dataset.score;scoreState[side].points+=Number(add.dataset.points);renderScoreboard();return}
+ const counter=e.target.closest("[data-counter]");
+ if(counter){const id=counter.dataset.counter;const side=id.startsWith("blue")?"blue":"white";const key=id.slice(side.length).toLowerCase();scoreState[side][key]=Math.max(0,scoreState[side][key]+Number(counter.dataset.delta));renderScoreboard()}
+});
+$("resetScoreboard").addEventListener("click",()=>{
+ for(const side of ["blue","white"]){scoreState[side]={points:0,advantages:0,penalties:0}}
+ renderScoreboard();
+});
+
+renderScoreboard();
 render();
 })();
 </script>
