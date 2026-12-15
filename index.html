@@ -910,38 +910,38 @@ body{display:block!important}
 
 
 /* PLACAR OCULTO: A AREA PRINCIPAL INTEIRA FICA LARANJA */
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen){
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen){
  width:100%!important;max-width:none!important;min-height:100vh!important;min-height:100svh!important;
  margin:0!important;padding:clamp(10px,2vh,24px) clamp(10px,2vw,28px)!important;
  border:0!important;border-radius:0!important;background:var(--orange)!important;
 }
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .timer-card{
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .timer-card{
  width:100%!important;max-width:none!important;background:var(--orange)!important;
  color:#080808!important;border-color:var(--orange)!important;
 }
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .brand{
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .brand{
  filter:brightness(0)!important;
 }
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .time-label,
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .phase,
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .clock,
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .round-label{
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .time-label,
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .phase,
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .clock,
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .round-label{
  color:#080808!important;
 }
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .progress{background:rgba(0,0,0,.22)!important}
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .progress>div{background:#080808!important}
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .stat{
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .progress{background:rgba(0,0,0,.22)!important}
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .progress>div{background:#080808!important}
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .stat{
  background:rgba(0,0,0,.07)!important;border-color:rgba(0,0,0,.22)!important;color:#080808!important;
 }
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .controls-toggle,
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .scoreboard-toggle{
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .controls-toggle,
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .scoreboard-toggle{
  background:transparent!important;color:#080808!important;border-color:#080808!important;
 }
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .controls button,
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .bottom-actions button{
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .controls button,
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .bottom-actions button{
  color:#080808!important;border-color:#080808!important;background:rgba(255,255,255,.18)!important;
 }
-.app.scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .controls #startBtn{
+.app.resting-scoreboard-hidden:not(:fullscreen):not(:-webkit-full-screen) .controls #startBtn{
  background:#080808!important;color:var(--orange)!important;
 }
 
@@ -1062,6 +1062,7 @@ function render(){
  const total=phase==='work'?work:rest;
  $('progressFill').style.width=(total?Math.min(100,100*(total-left)/total):100)+'%';
  $('timerCard').classList.toggle('resting',phase==='rest'&&!ended);
+ $('app').classList.toggle('resting-scoreboard-hidden',scoreboardPanel?.hidden===true&&phase==='rest'&&!ended);
  $('startBtn').disabled=running||ended;$('pauseBtn').disabled=!running;$('skipBtn').disabled=!running;
 }
 function stop(){running=false;if(raf)clearInterval(raf);raf=0;render()}
@@ -1144,6 +1145,7 @@ function syncScoreboardLayout(){
  scoreboardToggle.setAttribute("aria-expanded",String(!hidden));
  scoreboardToggle.innerHTML=hidden?"▤ &nbsp; MOSTRAR PLACAR":"▤ &nbsp; OCULTAR PLACAR";
  $("app").classList.toggle("scoreboard-hidden",hidden);
+ $("app").classList.toggle("resting-scoreboard-hidden",hidden&&phase==="rest"&&!ended);
 }
 scoreboardToggle.addEventListener("click",()=>{
  scoreboardPanel.hidden=!scoreboardPanel.hidden;
