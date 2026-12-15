@@ -959,6 +959,12 @@ body{display:block!important}
  border:0!important;outline:0!important;box-shadow:none!important;
 }
 
+
+/* REMOVER O CONTORNO EXTERNO DO APP NA VISUALIZACAO NORMAL */
+.app:not(:fullscreen):not(:-webkit-full-screen){
+ border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+}
+
 </style>
 </head>
 <body>
