@@ -511,6 +511,31 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  .app:fullscreen .brand,.app:-webkit-full-screen .brand{width:clamp(155px,21vh,250px)!important;max-height:14vh!important}
 }
 
+
+/* CORRECAO: OCULTAR PLACAR TAMBEM EM TELA CHEIA */
+#scoreboard[hidden],
+.app:fullscreen #scoreboard[hidden],
+.app:-webkit-full-screen #scoreboard[hidden]{
+ display:none!important;
+ visibility:hidden!important;
+}
+.app:fullscreen #scoreboard:not([hidden]),
+.app:-webkit-full-screen #scoreboard:not([hidden]){
+ display:block!important;visibility:visible!important;
+}
+/* SOM VOLTA AO CONTROLE ORIGINAL COM CHECKBOX E TEXTO */
+.controls-panel .sound-toggle{
+ display:flex!important;position:static!important;width:auto!important;height:auto!important;
+ min-height:0!important;padding:0!important;margin:0!important;border:0!important;
+ border-radius:0!important;background:transparent!important;color:inherit!important;
+ box-shadow:none!important;gap:8px!important;font-size:12px!important;cursor:pointer!important;
+}
+.controls-panel .sound-toggle input{
+ position:static!important;opacity:1!important;width:16px!important;height:16px!important;
+ accent-color:var(--orange)!important;
+}
+.controls-panel .sound-toggle span{display:none!important}
+
 </style>
 </head>
 <body>
@@ -534,7 +559,7 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  <button class="icon-control" id="skipBtn" aria-label="Pular etapa" title="Pular etapa" disabled>⏭</button>
 </div>
 <div class="bottom-row">
- <label class="sound-toggle" title="Alertas sonoros" aria-label="Alertas sonoros"><input id="soundEnabled" type="checkbox" checked><span aria-hidden="true">🔊</span></label>
+ <label class="sound-toggle"><input id="soundEnabled" type="checkbox" checked> Alertas sonoros</label>
  <div class="bottom-actions"><button class="fullscreen-btn" id="settingsBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Tela cheia" title="Tela cheia">⛶</button></div>
 </div></div>
 
