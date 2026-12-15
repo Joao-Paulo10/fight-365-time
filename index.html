@@ -893,6 +893,21 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  }
 }
 
+
+/* CORRECAO DEFINITIVA DO ESPACO PRETO NO MODO NORMAL */
+html,body{height:auto!important;min-height:0!important}
+body{display:block!important}
+.app:not(:fullscreen):not(:-webkit-full-screen){
+ height:auto!important;min-height:0!important;max-height:none!important;
+ flex:0 0 auto!important;align-self:flex-start!important;
+}
+.app:not(:fullscreen):not(:-webkit-full-screen) #scoreboard[hidden]{
+ display:none!important;height:0!important;min-height:0!important;
+}
+.app:not(:fullscreen):not(:-webkit-full-screen) .scoreboard-toggle-wrap{
+ margin:4px auto 8px!important;flex:0 0 auto!important;
+}
+
 </style>
 </head>
 <body>
