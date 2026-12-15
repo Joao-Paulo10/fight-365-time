@@ -594,6 +594,113 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  }
 }
 
+
+/* AJUSTE DE UMA UNICA TELA + ALINHAMENTO DOS ICONES */
+.app{
+ box-sizing:border-box!important;min-height:100vh;min-height:100svh;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:clamp(5px,.8vh,10px)!important;
+ padding:clamp(6px,1vh,12px) clamp(8px,1.2vw,18px)!important;
+}
+.timer-card{
+ flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important;
+ padding:clamp(8px,1.1vh,14px) clamp(12px,2vw,28px)!important;
+}
+.controls-panel{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:8px!important;flex-wrap:nowrap!important;
+ width:100%!important;margin:clamp(5px,.7vh,9px) auto 0!important;padding:0!important;
+}
+.controls{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:8px!important;width:auto!important;
+ margin:0!important;grid-template-columns:none!important;
+}
+.controls button{
+ position:static!important;grid-column:auto!important;grid-row:auto!important;
+ float:none!important;transform:none!important;vertical-align:middle!important;
+ width:42px!important;height:40px!important;min-height:40px!important;
+ padding:0!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;line-height:1!important;
+}
+.controls-panel .bottom-row{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:auto!important;margin:0!important;padding:0!important;
+}
+.controls-panel .bottom-actions{display:flex!important;align-items:center!important;gap:8px!important}
+.controls-panel .fullscreen-btn{
+ position:static!important;transform:none!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;
+ width:42px!important;height:40px!important;min-height:40px!important;padding:0!important;
+}
+.scoreboard-toggle-wrap{flex:0 0 auto!important;margin:2px auto!important}
+.scoreboard{
+ flex:1 1 auto!important;min-height:0!important;max-height:44vh!important;
+ width:100%!important;margin:0 auto!important;display:flex;flex-direction:column!important;
+}
+.scoreboard[hidden]{display:none!important}
+.scoreboard-head{flex:0 0 auto!important;padding:clamp(5px,.7vh,9px)!important}
+.scoreboard-grid{
+ flex:1 1 auto!important;min-height:0!important;overflow:auto!important;
+ grid-template-columns:1fr 1fr!important;
+}
+.score-side{padding:clamp(4px,.7vh,10px)!important}
+.score-number{font-size:clamp(34px,5vh,64px)!important;margin:2px 0 5px!important}
+.score-athlete{padding:4px 7px!important;margin:2px auto 4px!important}
+.score-actions{margin:4px 0!important;gap:5px!important}
+.score-actions button,.score-small button{min-height:30px!important;padding:4px 8px!important}
+.score-small{margin-top:5px!important;gap:5px!important}
+.score-small>div{padding:4px!important}
+.scoreboard-footer{flex:0 0 auto!important;padding:4px!important}
+.scoreboard-toggle{min-height:32px!important;padding:5px 14px!important}
+@media(min-width:900px){
+ .timer-card{padding-top:clamp(8px,1vh,14px)!important;padding-bottom:clamp(8px,1vh,14px)!important}
+ .brand{width:min(34vw,380px)!important;max-height:20vh!important}
+ .time-label{margin-bottom:4px!important}
+ .phase{margin:3px 0!important}
+ .clock{font-size:clamp(64px,8vw,120px)!important;margin:4px 0!important}
+ .progress{margin:6px auto!important}
+ .stats{margin:4px auto!important}
+}
+@media(max-height:760px){
+ .app{gap:3px!important;padding:4px 8px!important}
+ .timer-card{padding:5px 10px!important}
+ .brand{width:min(26vw,260px)!important;max-height:13vh!important}
+ .time-label{margin:0 0 2px!important}
+ .phase{margin:1px 0!important}
+ .clock{font-size:clamp(48px,7vw,88px)!important;margin:2px 0!important}
+ .round-label{font-size:14px!important}
+ .progress{margin:4px auto!important;height:4px!important}
+ .stats{margin:2px auto!important}
+ .stat{padding:4px 8px!important}
+ .controls-panel{margin:3px auto 0!important}
+ .scoreboard{max-height:48vh!important}
+}
+@media(max-width:620px){
+ .controls-panel{gap:5px!important;flex-wrap:wrap!important}
+ .controls{gap:5px!important}
+ .controls button,.controls-panel .fullscreen-btn{width:36px!important;height:36px!important;min-height:36px!important}
+ .score-side{padding:4px 2px!important}
+ .score-number{font-size:clamp(28px,8vw,46px)!important}
+ .score-small{gap:3px!important}
+ .score-small>div{padding:3px 1px!important}
+}
+.app:fullscreen,.app:-webkit-full-screen{
+ width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-height:0!important;overflow:hidden!important;
+}
+.app:fullscreen .timer-card,.app:-webkit-full-screen .timer-card{flex:0 0 auto!important}
+.app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{
+ flex:1 1 0!important;max-height:none!important;min-height:0!important;
+}
+.app:fullscreen.scoreboard-hidden,.app:-webkit-full-screen.scoreboard-hidden{
+ justify-content:center!important;
+}
+.app:fullscreen.scoreboard-hidden .timer-card,
+.app:-webkit-full-screen.scoreboard-hidden .timer-card{
+ margin:auto 0!important;flex:0 0 auto!important;
+}
+
 </style>
 </head>
 <body>
