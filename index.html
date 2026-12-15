@@ -480,6 +480,37 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  .app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{max-height:40vh!important}
 }
 
+
+/* LOGO MAIS PRESENTE E BOTAO DE PLACAR RECOLHIVEL */
+.brand{width:clamp(190px,25vw,360px)!important;max-height:clamp(105px,17vh,190px)!important;object-fit:contain}
+.scoreboard-toggle-wrap{display:flex;justify-content:center;align-items:center;width:100%;margin:clamp(5px,1vh,12px) auto}
+.scoreboard-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;min-height:40px;border:1px solid #555;border-radius:9px;background:#151515;color:#fff;font-weight:900;font-size:12px;letter-spacing:1px;cursor:pointer}
+.scoreboard-toggle:hover{border-color:var(--orange);color:var(--orange)}
+.scoreboard[hidden]{display:none!important}
+/* Botao de som com aparência fixa em todas as fases, inclusive descanso */
+.controls-panel .sound-toggle,.resting .controls-panel .sound-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:clamp(36px,4vh,42px)!important;height:clamp(34px,4vh,40px)!important;
+ padding:0!important;margin:0!important;border:1px solid #555!important;border-radius:9px!important;
+ background:#151515!important;color:#fff!important;box-shadow:none!important;cursor:pointer!important;
+}
+.controls-panel .sound-toggle span{display:block!important;filter:none!important;opacity:1!important;font-size:17px!important}
+.controls-panel .sound-toggle input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important}
+.controls-panel .sound-toggle:has(input:not(:checked)) span{opacity:.45!important}
+.app:fullscreen .brand,.app:-webkit-full-screen .brand{
+ width:clamp(180px,27vh,320px)!important;max-height:clamp(100px,18vh,190px)!important;
+}
+.app:fullscreen .scoreboard-toggle-wrap,.app:-webkit-full-screen .scoreboard-toggle-wrap{margin:3px auto!important;flex:0 0 auto!important}
+.app:fullscreen .scoreboard-toggle,.app:-webkit-full-screen .scoreboard-toggle{min-height:32px!important;padding:5px 16px!important;font-size:10px!important}
+.app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{max-height:55vh!important;flex:0 1 auto!important}
+@media(max-width:700px){
+ .brand{width:clamp(160px,48vw,280px)!important;max-height:15vh!important}
+ .scoreboard-toggle{min-height:38px;padding:8px 16px}
+}
+@media(orientation:portrait){
+ .app:fullscreen .brand,.app:-webkit-full-screen .brand{width:clamp(155px,21vh,250px)!important;max-height:14vh!important}
+}
+
 </style>
 </head>
 <body>
@@ -509,7 +540,8 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 
 </section>
 
-<section class="scoreboard" id="scoreboard" aria-label="Placar da luta">
+<div class="scoreboard-toggle-wrap"><button id="scoreboardToggle" class="scoreboard-toggle" type="button" aria-expanded="false" aria-controls="scoreboard">▤ &nbsp; MOSTRAR PLACAR</button></div>
+<section class="scoreboard" id="scoreboard" aria-label="Placar da luta" hidden>
  <div class="scoreboard-head">PLACAR DA LUTA</div>
  <div class="scoreboard-grid">
   <div class="score-side blue" data-side="blue">
@@ -667,6 +699,17 @@ $("resetScoreboard").addEventListener("click",()=>{
 });
 
 
+
+
+/* MOSTRAR/OCULTAR PLACAR SEM INTERFERIR NO CRONOMETRO */
+const scoreboardToggle=$("scoreboardToggle");
+const scoreboardPanel=$("scoreboard");
+scoreboardToggle.addEventListener("click",()=>{
+ const opening=scoreboardPanel.hidden;
+ scoreboardPanel.hidden=!opening;
+ scoreboardToggle.setAttribute("aria-expanded",String(opening));
+ scoreboardToggle.innerHTML=opening?"▤ &nbsp; OCULTAR PLACAR":"▤ &nbsp; MOSTRAR PLACAR";
+});
 
 renderScoreboard();
 render();
