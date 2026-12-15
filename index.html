@@ -701,6 +701,68 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  margin:auto 0!important;flex:0 0 auto!important;
 }
 
+
+/* MODO NORMAL: UM PAINEL UNICO E CONTROLES NA MESMA LINHA */
+@media not all and (display-mode:fullscreen){
+ body{padding:10px!important}
+ .app:not(:fullscreen){
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;max-width:1500px!important;margin:12px auto!important;
+  padding:0!important;border:1px solid #454545!important;border-radius:20px!important;
+  overflow:hidden!important;background:#080808!important;
+ }
+ .app:not(:fullscreen) .timer-card{
+  width:100%!important;max-width:none!important;box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;margin:0!important;
+ }
+ .app:not(:fullscreen) .controls-panel{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;gap:8px!important;
+  width:100%!important;margin:8px auto 0!important;padding:0 8px!important;
+ }
+ .app:not(:fullscreen) .controls{
+  display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+  flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;width:auto!important;margin:0!important;grid-template-columns:none!important;
+ }
+ .app:not(:fullscreen) .controls button,
+ .app:not(:fullscreen) .controls-panel .fullscreen-btn{
+  box-sizing:border-box!important;position:static!important;float:none!important;
+  transform:none!important;flex:0 0 42px!important;width:42px!important;
+  min-width:42px!important;height:40px!important;min-height:40px!important;
+  padding:0!important;margin:0!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;line-height:1!important;
+ }
+ .app:not(:fullscreen) .controls #startBtn,
+ .app:not(:fullscreen) .controls #pauseBtn,
+ .app:not(:fullscreen) .controls #resetBtn,
+ .app:not(:fullscreen) .controls #skipBtn{grid-column:auto!important;grid-row:auto!important}
+ .app:not(:fullscreen) .controls-panel .bottom-row{
+  display:flex!important;flex:0 0 auto!important;width:auto!important;
+  align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;
+ }
+ .app:not(:fullscreen) .controls-panel .bottom-actions{
+  display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;
+ }
+ .app:not(:fullscreen) .scoreboard-toggle-wrap{
+  width:100%!important;margin:8px auto!important;flex:0 0 auto!important;
+ }
+ .app:not(:fullscreen) .scoreboard{
+  width:100%!important;box-sizing:border-box!important;margin:0!important;
+  border:0!important;border-top:1px solid #444!important;border-radius:0!important;
+  box-shadow:none!important;
+ }
+}
+@media(max-width:620px){
+ .app:not(:fullscreen) .controls-panel{gap:5px!important}
+ .app:not(:fullscreen) .controls{gap:5px!important}
+ .app:not(:fullscreen) .controls button,
+ .app:not(:fullscreen) .controls-panel .fullscreen-btn{
+  flex-basis:36px!important;width:36px!important;min-width:36px!important;
+  height:36px!important;min-height:36px!important;
+ }
+}
+
 </style>
 </head>
 <body>
