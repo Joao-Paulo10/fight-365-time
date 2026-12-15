@@ -763,6 +763,97 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  }
 }
 
+
+/* CELULAR NA VERTICAL: TELA CHEIA COM ROLAGEM E PLACAR ACESSIVEL */
+@media (orientation:portrait) and (max-width:900px){
+ .app:fullscreen,.app:-webkit-full-screen{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:none!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  padding:5px 7px 22px!important;gap:5px!important;
+ }
+ .app:fullscreen .timer-card,.app:-webkit-full-screen .timer-card{
+  flex:0 0 auto!important;width:100%!important;min-height:0!important;
+  max-height:none!important;padding:8px 10px!important;margin:0!important;
+ }
+ .app:fullscreen .brand,.app:-webkit-full-screen .brand{
+  width:clamp(145px,42vw,220px)!important;max-height:12vh!important;
+  margin:0 auto 2px!important;
+ }
+ .app:fullscreen .time-label,.app:-webkit-full-screen .time-label{
+  font-size:10px!important;letter-spacing:4px!important;margin:0 0 3px!important;
+ }
+ .app:fullscreen .phase,.app:-webkit-full-screen .phase{
+  font-size:11px!important;letter-spacing:1px!important;margin:2px 0!important;
+ }
+ .app:fullscreen .clock,.app:-webkit-full-screen .clock{
+  font-size:clamp(42px,12vw,72px)!important;line-height:1!important;margin:3px 0!important;
+ }
+ .app:fullscreen .round-label,.app:-webkit-full-screen .round-label{
+  font-size:13px!important;margin:0!important;
+ }
+ .app:fullscreen .progress,.app:-webkit-full-screen .progress{
+  height:5px!important;margin:5px 0!important;
+ }
+ .app:fullscreen .stats,.app:-webkit-full-screen .stats{
+  gap:5px!important;margin:3px auto!important;
+ }
+ .app:fullscreen .stat,.app:-webkit-full-screen .stat{
+  padding:4px 5px!important;
+ }
+ .app:fullscreen .stat span,.app:-webkit-full-screen .stat span{font-size:8px!important}
+ .app:fullscreen .stat strong,.app:-webkit-full-screen .stat strong{font-size:13px!important}
+ .app:fullscreen .controls-panel,.app:-webkit-full-screen .controls-panel{
+  display:flex!important;flex-wrap:nowrap!important;gap:5px!important;
+  margin:4px auto 0!important;padding:0!important;
+ }
+ .app:fullscreen .controls,.app:-webkit-full-screen .controls{
+  display:flex!important;flex-wrap:nowrap!important;gap:5px!important;margin:0!important;
+ }
+ .app:fullscreen .controls button,.app:-webkit-full-screen .controls button,
+ .app:fullscreen .controls-panel .fullscreen-btn,.app:-webkit-full-screen .controls-panel .fullscreen-btn{
+  flex:0 0 34px!important;width:34px!important;min-width:34px!important;
+  height:34px!important;min-height:34px!important;padding:0!important;font-size:15px!important;
+ }
+ .app:fullscreen .scoreboard-toggle-wrap,.app:-webkit-full-screen .scoreboard-toggle-wrap{
+  flex:0 0 auto!important;width:100%!important;margin:3px auto!important;
+ }
+ .app:fullscreen .scoreboard-toggle,.app:-webkit-full-screen .scoreboard-toggle{
+  min-height:30px!important;padding:5px 12px!important;font-size:10px!important;
+ }
+ .app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{
+  display:block!important;flex:0 0 auto!important;width:100%!important;
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  margin:3px auto 12px!important;
+ }
+ .app:fullscreen .scoreboard-grid,.app:-webkit-full-screen .scoreboard-grid{
+  grid-template-columns:1fr 1fr!important;
+ }
+ .app:fullscreen .score-side,.app:-webkit-full-screen .score-side{padding:6px 3px!important}
+ .app:fullscreen .score-number,.app:-webkit-full-screen .score-number{
+  font-size:clamp(34px,10vw,52px)!important;margin:3px 0 5px!important;
+ }
+ .app:fullscreen .score-actions,.app:-webkit-full-screen .score-actions{gap:4px!important;margin:5px 0!important}
+ .app:fullscreen .score-actions button,.app:-webkit-full-screen .score-actions button{
+  min-width:0!important;padding:7px 8px!important;font-size:11px!important;
+ }
+ .app:fullscreen .score-small,.app:-webkit-full-screen .score-small{gap:3px!important;margin-top:5px!important}
+ .app:fullscreen .score-small>div,.app:-webkit-full-screen .score-small>div{padding:4px 2px!important}
+ .app:fullscreen .score-small strong,.app:-webkit-full-screen .score-small strong{font-size:16px!important}
+ .app:fullscreen .score-small button,.app:-webkit-full-screen .score-small button{
+  min-width:25px!important;padding:4px 7px!important;
+ }
+ .app:fullscreen .scoreboard-footer,.app:-webkit-full-screen .scoreboard-footer{padding:6px!important}
+ .app:fullscreen.scoreboard-hidden,.app:-webkit-full-screen.scoreboard-hidden{
+  justify-content:center!important;overflow-y:hidden!important;
+ }
+ .app:fullscreen.scoreboard-hidden .timer-card,
+ .app:-webkit-full-screen.scoreboard-hidden .timer-card{margin:auto 0!important}
+}
+
 </style>
 </head>
 <body>
