@@ -253,6 +253,31 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 .app:fullscreen .controls-toggle,.app:-webkit-full-screen .controls-toggle{margin:4px auto;padding:5px 16px;min-height:30px;font-size:10px}
 .app:fullscreen .controls-panel,.app:-webkit-full-screen .controls-panel{padding:0}
 
+
+/* BARRA MINIMALISTA DE CONTROLES POR ICONES */
+.controls-toggle{display:none!important}
+.controls-panel{display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:100%;padding:0;margin:8px auto 2px}
+.controls{display:flex!important;align-items:center;justify-content:center;gap:7px;width:auto;margin:0}
+.controls .icon-control{width:42px;height:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;border-radius:9px}
+.controls #startBtn{background:var(--orange);color:#080808;border-color:var(--orange)}
+.controls #pauseBtn:disabled,.controls #skipBtn:disabled{opacity:.35}
+.controls-panel .bottom-row{width:auto;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:0}
+.controls-panel .sound-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;border:1px solid #444;border-radius:9px;background:#151515;cursor:pointer}
+.controls-panel .sound-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.controls-panel .sound-toggle span{font-size:17px;filter:grayscale(1);opacity:.45}
+.controls-panel .sound-toggle:has(input:checked) span{filter:none;opacity:1}
+.controls-panel .bottom-actions{display:flex;gap:7px}
+.controls-panel .fullscreen-btn{width:42px;height:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:19px}
+@media(max-width:620px){
+ .controls-panel{gap:6px;margin:7px auto 2px}
+ .controls{gap:5px}
+ .controls .icon-control,.controls-panel .fullscreen-btn{width:38px;height:36px;min-height:36px;font-size:17px}
+ .controls-panel .sound-toggle{width:36px;height:36px}
+}
+.app:fullscreen .controls-panel,.app:-webkit-full-screen .controls-panel{margin:2px auto;gap:5px}
+.app:fullscreen .controls .icon-control,.app:-webkit-full-screen .controls .icon-control,
+.app:fullscreen .controls-panel .fullscreen-btn,.app:-webkit-full-screen .controls-panel .fullscreen-btn{width:32px;height:30px;min-height:30px;font-size:15px}
+
 </style>
 </head>
 <body>
@@ -268,16 +293,15 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  <div class="stat"><span>ROUNDS</span><strong id="roundCount">0 / 5</strong></div>
  <div class="stat"><span>DESCANSO</span><strong id="restDisplay">00:01:00</strong></div>
 </div>
-<button id="controlsToggle" class="controls-toggle" type="button" aria-expanded="false">☷ &nbsp; MOSTRAR CONTROLES</button>
-<div class="controls-panel" id="controlsPanel" hidden>
+<div class="controls-panel" id="controlsPanel">
 <div class="controls">
- <button class="primary" id="startBtn">▶ &nbsp; INICIAR</button>
- <button id="pauseBtn" disabled>Ⅱ &nbsp; PAUSAR</button>
- <button id="resetBtn">↻ &nbsp; REINICIAR</button>
- <button id="skipBtn" disabled>⏭ &nbsp; PULAR ETAPA</button>
+ <button class="primary icon-control" id="startBtn" aria-label="Iniciar" title="Iniciar">▶</button>
+ <button class="icon-control" id="pauseBtn" aria-label="Pausar" title="Pausar" disabled>Ⅱ</button>
+ <button class="icon-control" id="resetBtn" aria-label="Reiniciar" title="Reiniciar">↻</button>
+ <button class="icon-control" id="skipBtn" aria-label="Pular etapa" title="Pular etapa" disabled>⏭</button>
 </div>
 <div class="bottom-row">
- <label class="sound-toggle"><input id="soundEnabled" type="checkbox" checked> Alertas sonoros</label>
+ <label class="sound-toggle" title="Alertas sonoros" aria-label="Alertas sonoros"><input id="soundEnabled" type="checkbox" checked><span aria-hidden="true">🔊</span></label>
  <div class="bottom-actions"><button class="fullscreen-btn" id="settingsBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Tela cheia" title="Tela cheia">⛶</button></div>
 </div></div>
 
@@ -441,14 +465,6 @@ $("resetScoreboard").addEventListener("click",()=>{
 });
 
 
-/* ABRIR/RECOLHER CONTROLES */
-$("controlsToggle").addEventListener("click",()=>{
- const panel=$("controlsPanel");
- const opening=panel.hidden;
- panel.hidden=!opening;
- $("controlsToggle").setAttribute("aria-expanded",String(opening));
- $("controlsToggle").innerHTML=opening?"✕ &nbsp; OCULTAR CONTROLES":"☷ &nbsp; MOSTRAR CONTROLES";
-});
 
 renderScoreboard();
 render();
