@@ -392,6 +392,94 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  .app:fullscreen .score-small,.app:-webkit-full-screen .score-small{margin-top:1px!important}
 }
 
+
+/* HIERARQUIA VISUAL: LOGO E CRONOMETRO EM DESTAQUE, PLACAR COMPACTO */
+.app:fullscreen .timer-card,.app:-webkit-full-screen .timer-card{
+ flex:0 0 auto!important;padding:clamp(8px,1.4vh,18px) clamp(8px,2vw,28px)!important;
+}
+.app:fullscreen .brand,.app:-webkit-full-screen .brand{
+ width:clamp(135px,22vh,260px)!important;
+ max-height:clamp(76px,15vh,155px)!important;
+ margin:0 auto 2px!important;
+}
+.app:fullscreen .time-label,.app:-webkit-full-screen .time-label{
+ font-size:clamp(10px,1.4vh,16px)!important;margin:1px 0 3px!important;
+}
+.app:fullscreen .phase,.app:-webkit-full-screen .phase{
+ font-size:clamp(12px,1.7vh,20px)!important;margin:3px 0!important;
+}
+.app:fullscreen .clock,.app:-webkit-full-screen .clock{
+ font-size:clamp(76px,16vh,190px)!important;line-height:.94!important;
+ margin:clamp(4px,.8vh,10px) 0!important;
+}
+.app:fullscreen .round-label,.app:-webkit-full-screen .round-label{
+ font-size:clamp(13px,1.9vh,22px)!important;margin:1px 0!important;
+}
+.app:fullscreen .progress,.app:-webkit-full-screen .progress{
+ margin:clamp(6px,1vh,12px) 0!important;
+}
+.app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{
+ flex:0 0 auto!important;width:min(100%,1350px)!important;
+ max-height:38vh!important;margin:clamp(3px,.6vh,8px) auto 0!important;
+}
+.app:fullscreen .scoreboard-grid,.app:-webkit-full-screen .scoreboard-grid{
+ flex:0 0 auto!important;min-height:0!important;
+}
+.app:fullscreen .score-side,.app:-webkit-full-screen .score-side{
+ display:block!important;padding:clamp(4px,.7vh,9px)!important;
+}
+.app:fullscreen .score-team,.app:-webkit-full-screen .score-team{
+ font-size:clamp(7px,.9vh,10px)!important;margin:1px 0 3px!important;
+}
+.app:fullscreen .score-athlete,.app:-webkit-full-screen .score-athlete{
+ padding:clamp(2px,.4vh,5px)!important;margin:2px auto!important;
+ font-size:clamp(9px,1.15vh,13px)!important;
+}
+.app:fullscreen .score-caption,.app:-webkit-full-screen .score-caption{
+ font-size:clamp(7px,.8vh,9px)!important;
+}
+.app:fullscreen .score-number,.app:-webkit-full-screen .score-number{
+ font-size:clamp(28px,4.2vh,48px)!important;line-height:.9!important;margin:2px 0!important;
+}
+.app:fullscreen .score-actions,.app:-webkit-full-screen .score-actions{
+ gap:4px!important;margin:clamp(2px,.4vh,5px) 0!important;
+}
+.app:fullscreen .score-actions button,.app:-webkit-full-screen .score-actions button{
+ min-width:clamp(32px,3vw,44px)!important;padding:clamp(3px,.4vh,6px) 8px!important;
+ font-size:clamp(9px,1vh,12px)!important;
+}
+.app:fullscreen .score-small,.app:-webkit-full-screen .score-small{
+ gap:4px!important;margin:clamp(3px,.5vh,6px) 0 0!important;
+}
+.app:fullscreen .score-small>div,.app:-webkit-full-screen .score-small>div{
+ padding:clamp(2px,.4vh,5px)!important;
+}
+.app:fullscreen .score-small span,.app:-webkit-full-screen .score-small span{
+ font-size:clamp(6px,.7vh,8px)!important;margin-bottom:1px!important;
+}
+.app:fullscreen .score-small strong,.app:-webkit-full-screen .score-small strong{
+ font-size:clamp(10px,1.25vh,14px)!important;margin:1px!important;
+}
+.app:fullscreen .score-small button,.app:-webkit-full-screen .score-small button{
+ min-width:clamp(25px,2.5vw,34px)!important;padding:2px 6px!important;
+}
+.app:fullscreen .scoreboard-footer,.app:-webkit-full-screen .scoreboard-footer{
+ padding:clamp(2px,.35vh,5px)!important;
+}
+.app:fullscreen .scoreboard-reset,.app:-webkit-full-screen .scoreboard-reset{
+ padding:clamp(3px,.4vh,6px) 10px!important;font-size:clamp(7px,.8vh,9px)!important;
+}
+@media (orientation:portrait){
+ .app:fullscreen .brand,.app:-webkit-full-screen .brand{width:clamp(120px,17vh,210px)!important;max-height:12vh!important}
+ .app:fullscreen .clock,.app:-webkit-full-screen .clock{font-size:clamp(64px,12vw,14vh)!important}
+ .app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{max-height:42vh!important}
+}
+@media (orientation:landscape) and (max-height:520px){
+ .app:fullscreen .brand,.app:-webkit-full-screen .brand{width:clamp(105px,17vh,180px)!important;max-height:12vh!important}
+ .app:fullscreen .clock,.app:-webkit-full-screen .clock{font-size:14vh!important}
+ .app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{max-height:40vh!important}
+}
+
 </style>
 </head>
 <body>
