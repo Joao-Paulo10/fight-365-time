@@ -536,6 +536,36 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 }
 .controls-panel .sound-toggle span{display:none!important}
 
+
+/* SOM SOMENTE NAS CONFIGURACOES */
+.controls-panel .sound-toggle{display:none!important}
+.settings-inner .sound-setting{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:14px!important;
+ padding:12px 14px!important;margin:12px 0!important;
+ border:1px solid #444!important;border-radius:10px!important;background:#151515!important;
+}
+.settings-inner .sound-setting label{font-size:14px!important;color:#fff!important;font-weight:700!important}
+.settings-inner .sound-setting input{width:20px!important;height:20px!important;accent-color:var(--orange)!important;cursor:pointer}
+.app:fullscreen,.app:-webkit-full-screen{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;min-height:100vh!important;min-height:100dvh!important;
+}
+.app:fullscreen.scoreboard-hidden,.app:-webkit-full-screen.scoreboard-hidden{
+ justify-content:center!important;align-items:center!important;
+}
+.app:fullscreen.scoreboard-hidden .timer-card,.app:-webkit-full-screen.scoreboard-hidden .timer-card{
+ flex:0 0 auto!important;width:100%!important;max-height:94vh!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ margin:auto 0!important;
+}
+.app:fullscreen.scoreboard-hidden .scoreboard-toggle-wrap,
+.app:-webkit-full-screen.scoreboard-hidden .scoreboard-toggle-wrap{
+ flex:0 0 auto!important;margin:clamp(8px,1.5vh,18px) auto 0!important;
+}
+.app:fullscreen.scoreboard-hidden #scoreboard[hidden],
+.app:-webkit-full-screen.scoreboard-hidden #scoreboard[hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -559,7 +589,7 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
  <button class="icon-control" id="skipBtn" aria-label="Pular etapa" title="Pular etapa" disabled>⏭</button>
 </div>
 <div class="bottom-row">
- <label class="sound-toggle"><input id="soundEnabled" type="checkbox" checked> Alertas sonoros</label>
+ 
  <div class="bottom-actions"><button class="fullscreen-btn" id="settingsBtn" type="button" aria-label="Configurações" title="Configurações">⚙</button><button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Tela cheia" title="Tela cheia">⛶</button></div>
 </div></div>
 
@@ -605,7 +635,8 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 
 <aside class="settings" id="settingsPanel" aria-hidden="true">
  <div class="settings-inner">
-  <div class="settings-heading">
+  <div class="field sound-setting"><label for="soundEnabled">Alertas sonoros</label><input id="soundEnabled" type="checkbox" checked></div>
+ <div class="settings-heading">
    <h2><span class="gear">⚙</span> CONFIGURAÇÃO DO TREINO</h2>
    <button type="button" id="closeSettings" aria-label="Fechar configurações">✕ FECHAR</button>
   </div>
@@ -729,12 +760,17 @@ $("resetScoreboard").addEventListener("click",()=>{
 /* MOSTRAR/OCULTAR PLACAR SEM INTERFERIR NO CRONOMETRO */
 const scoreboardToggle=$("scoreboardToggle");
 const scoreboardPanel=$("scoreboard");
+function syncScoreboardLayout(){
+ const hidden=scoreboardPanel.hidden;
+ scoreboardToggle.setAttribute("aria-expanded",String(!hidden));
+ scoreboardToggle.innerHTML=hidden?"▤ &nbsp; MOSTRAR PLACAR":"▤ &nbsp; OCULTAR PLACAR";
+ $("app").classList.toggle("scoreboard-hidden",hidden);
+}
 scoreboardToggle.addEventListener("click",()=>{
- const opening=scoreboardPanel.hidden;
- scoreboardPanel.hidden=!opening;
- scoreboardToggle.setAttribute("aria-expanded",String(opening));
- scoreboardToggle.innerHTML=opening?"▤ &nbsp; OCULTAR PLACAR":"▤ &nbsp; MOSTRAR PLACAR";
+ scoreboardPanel.hidden=!scoreboardPanel.hidden;
+ syncScoreboardLayout();
 });
+syncScoreboardLayout();
 
 renderScoreboard();
 render();
