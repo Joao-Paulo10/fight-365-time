@@ -158,6 +158,44 @@ button.primary{background:var(--orange);color:#080808;border-color:var(--orange)
 .scoreboard button:active{transform:scale(.97)}
 @media(max-width:620px){.scoreboard{margin:12px auto 18px}.score-side{padding:10px 7px}.score-actions{gap:5px}.score-actions button{min-width:40px;padding:9px 8px;font-size:12px}.score-small>div{padding:7px 2px}.score-small span{font-size:8px}}
 
+
+/* TELA CHEIA COM CRONOMETRO E PLACAR VISIVEIS */
+.app:fullscreen,.app:-webkit-full-screen{
+ width:100vw;height:100vh;min-height:100vh;max-width:none;
+ overflow-y:auto;overflow-x:hidden;padding:8px 12px;
+ display:block;background:#050505;
+}
+.app:fullscreen .timer-card,.app:-webkit-full-screen .timer-card{
+ height:auto;min-height:0;width:100%;padding:8px 16px 10px;border-radius:12px;
+}
+.app:fullscreen .brand,.app:-webkit-full-screen .brand{width:min(20vw,190px);max-height:13vh;margin:0 auto}
+.app:fullscreen .time-label,.app:-webkit-full-screen .time-label{font-size:12px;letter-spacing:5px;margin:0 0 4px}
+.app:fullscreen .phase,.app:-webkit-full-screen .phase{font-size:13px;margin:2px 0}
+.app:fullscreen .clock,.app:-webkit-full-screen .clock{font-size:min(12vw,15vh);margin:4px 0;line-height:.95}
+.app:fullscreen .round-label,.app:-webkit-full-screen .round-label{font-size:16px}
+.app:fullscreen .progress,.app:-webkit-full-screen .progress{height:7px;margin:6px 0}
+.app:fullscreen .stats,.app:-webkit-full-screen .stats{margin:4px auto;gap:6px}
+.app:fullscreen .stat,.app:-webkit-full-screen .stat{padding:4px 10px}
+.app:fullscreen .stat span,.app:-webkit-full-screen .stat span{font-size:9px}
+.app:fullscreen .stat strong,.app:-webkit-full-screen .stat strong{font-size:15px}
+.app:fullscreen .controls,.app:-webkit-full-screen .controls{margin:5px auto 0;gap:6px}
+.app:fullscreen .controls button,.app:-webkit-full-screen .controls button{min-height:34px;padding:5px 8px;font-size:12px}
+.app:fullscreen .bottom-row,.app:-webkit-full-screen .bottom-row{margin:4px auto 0;padding:0;max-width:760px}
+.app:fullscreen .sound-toggle,.app:-webkit-full-screen .sound-toggle{font-size:10px}
+.app:fullscreen .fullscreen-btn,.app:-webkit-full-screen .fullscreen-btn{min-height:30px;height:30px;width:34px;font-size:16px}
+.app:fullscreen .scoreboard,.app:-webkit-full-screen .scoreboard{margin:8px auto 10px;max-width:1000px}
+.app:fullscreen .scoreboard-head,.app:-webkit-full-screen .scoreboard-head{padding:6px;font-size:12px}
+.app:fullscreen .score-side,.app:-webkit-full-screen .score-side{padding:6px}
+.app:fullscreen .score-athlete,.app:-webkit-full-screen .score-athlete{padding:4px;margin-bottom:3px;font-size:12px}
+.app:fullscreen .score-number,.app:-webkit-full-screen .score-number{font-size:min(7vw,8vh);margin:2px 0 4px}
+.app:fullscreen .score-actions,.app:-webkit-full-screen .score-actions{margin:4px 0;gap:4px}
+.app:fullscreen .score-actions button,.app:-webkit-full-screen .score-actions button{padding:4px 8px;min-width:36px;font-size:11px}
+.app:fullscreen .score-small,.app:-webkit-full-screen .score-small{margin-top:4px}
+.app:fullscreen .score-small>div,.app:-webkit-full-screen .score-small>div{padding:4px}
+.app:fullscreen .score-small strong,.app:-webkit-full-screen .score-small strong{font-size:15px;margin-bottom:3px}
+.app:fullscreen .score-small button,.app:-webkit-full-screen .score-small button{padding:2px 7px}
+.app:fullscreen .scoreboard-footer,.app:-webkit-full-screen .scoreboard-footer{padding:4px}
+
 </style>
 </head>
 <body>
